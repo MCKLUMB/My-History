@@ -1,0 +1,413 @@
+:root {
+  --bg-dark: #121212;
+  --bg-card: #181818;
+  --bg-card-hover: #282828;
+  --spotify-green: #1db954;
+  --text-main: #ffffff;
+  --text-sub: #b3b3b3;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Header */
+.hero {
+  background: linear-gradient(180deg, #1e4d34 0%, var(--bg-dark) 100%);
+  padding: 36px 20px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cover-wrapper {
+  align-self: center;
+  margin-bottom: 24px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  border-radius: 8px;
+  overflow: hidden;
+  width: 220px;
+  height: 220px;
+}
+
+.album-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.subtitle {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.description {
+  font-size: 14px;
+  color: var(--text-sub);
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--text-sub);
+  margin-bottom: 18px;
+}
+
+.badge-owner {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btn-like {
+  background: none;
+  border: none;
+  color: var(--text-sub);
+  font-size: 26px;
+  cursor: pointer;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.btn-like.liked {
+  color: var(--spotify-green);
+  transform: scale(1.15);
+}
+
+.btn-play-main {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--spotify-green);
+  color: #000;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.btn-play-main:active {
+  transform: scale(0.94);
+}
+
+/* Abas */
+.tabs {
+  display: flex;
+  gap: 10px;
+  padding: 0 20px 16px;
+  border-bottom: 1px solid #282828;
+}
+
+.tab-btn {
+  background: #282828;
+  color: var(--text-main);
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--spotify-green);
+  color: #000;
+}
+
+/* Conteúdo */
+.content {
+  padding: 16px 20px;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Lista de Músicas */
+.track-list {
+  list-style: none;
+  margin-bottom: 24px;
+}
+
+.track-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.track-item:active {
+  background-color: var(--bg-card-hover);
+}
+
+.track-item img {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.track-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-item-title {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-item.playing .track-item-title {
+  color: var(--spotify-green);
+}
+
+.track-item-sub {
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.track-duration {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+/* Card História / Letra */
+.lyrics-card {
+  background: #1a4731;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.lyrics-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  display: block;
+  margin-bottom: 10px;
+}
+
+#storyText {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #fff;
+}
+
+/* Grid de Fotos */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.photo-card {
+  background: var(--bg-card);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.photo-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-card p {
+  padding: 8px;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+/* Vídeos */
+.video-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.video-card {
+  background: var(--bg-card);
+  border-radius: 10px;
+  overflow: hidden;
+  padding-bottom: 12px;
+}
+
+.video-card video {
+  width: 100%;
+  max-height: 420px;
+  background: #000;
+  display: block;
+}
+
+.video-card h3 {
+  font-size: 15px;
+  padding: 10px 12px 4px;
+}
+
+.video-card p {
+  font-size: 13px;
+  color: var(--text-sub);
+  padding: 0 12px;
+}
+
+.spacer {
+  height: 90px;
+}
+
+/* Mini Player Fixo */
+.mini-player {
+  position: fixed;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  background: #222222;
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+  z-index: 100;
+}
+
+.progress-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--spotify-green);
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.player-info img {
+  width: 42px;
+  height: 42px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.track-details {
+  min-width: 0;
+}
+
+.track-name {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-artist {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: 10px;
+}
+
+.player-controls button {
+  background: none;
+  border: none;
+  color: var(--text-main);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Modal Foto */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.94);
+  z-index: 200;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal img {
+  max-width: 100%;
+  max-height: 75vh;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.modal p {
+  margin-top: 14px;
+  font-size: 15px;
+  text-align: center;
+  color: var(--text-main);
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-size: 36px;
+  color: #fff;
+  cursor: pointer;
+}
