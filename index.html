@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Nossa História • Playlist de Natal</title>
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <!-- Estilo da Tela de Bloqueio direto no HTML para não depender de cache -->
@@ -249,6 +249,45 @@
   </div>
 
   <audio id="audioPlayer"></audio>
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
+  <script>
+    // Temporizador direto no HTML (funciona em qualquer celular, sem cache!)
+    (function () {
+      const liberarEm = new Date(2026, 11, 25, 0, 0, 0); // 25/12/2026 às 00:00 (mês 11 = dezembro)
+      const countdownBox = document.getElementById("countdownBox");
+      const unlockForm = document.getElementById("unlockForm");
+      const lockIcon = document.getElementById("lockIcon");
+      const lockTitle = document.getElementById("lockTitle");
+      const lockSubtitle = document.getElementById("lockSubtitle");
+      const cdHours = document.getElementById("cdHours");
+      const cdMinutes = document.getElementById("cdMinutes");
+      const cdSeconds = document.getElementById("cdSeconds");
+
+      function tick() {
+        const agora = new Date();
+        const diff = liberarEm.getTime() - agora.getTime();
+
+        if (diff <= 0) {
+          if (countdownBox) countdownBox.style.display = "none";
+          if (unlockForm) unlockForm.style.display = "block";
+          if (lockIcon) lockIcon.className = "fa-solid fa-lock";
+          if (lockTitle) lockTitle.textContent = "Feliz Natal! ❤️";
+          if (lockSubtitle) lockSubtitle.textContent = "Agora digite a nossa data especial para desbloquear sua surpresa:";
+          return;
+        }
+
+        const totalHoras = Math.floor(diff / (1000 * 60 * 60));
+        const minutos = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const segundos = Math.floor((diff % (1000 * 60)) / 1000);
+
+        if (cdHours) cdHours.textContent = String(totalHoras).padStart(2, "0");
+        if (cdMinutes) cdMinutes.textContent = String(minutos).padStart(2, "0");
+        if (cdSeconds) cdSeconds.textContent = String(segundos).padStart(2, "0");
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
 </body>
 </html>
