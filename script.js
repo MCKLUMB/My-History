@@ -35,26 +35,35 @@ const tracks = [
 ];
 
 // === 2. GERA AS 32 FOTOS AUTOMATICAMENTE ===
-const legendas = {
-  1: "Um dos meus dias favoritos contigo",
-  2: "O sorriso que me ganhou logo de cara",
-  32: "E esse é só o começo da nossa história ❤️"
-};
-
 const photos = Array.from({ length: 32 }, (_, i) => {
   const num = i + 1;
   return {
     src: `midia/foto${num}.jpg`,
-    caption: legendas[num] || `Momento #${num}`
+    caption: "Momentos especiais"
   };
 });
 
-// === 3. SEUS VÍDEOS ===
+// === 3. SEUS 4 VÍDEOS ===
 const videos = [
   {
     src: "midia/video1.mp4",
-    title: "Nosso momento",
+    title: "Nosso momento #1",
     description: "Impossível não sorrir vendo esse vídeo."
+  },
+  {
+    src: "midia/video2.mp4",
+    title: "Nosso momento #2",
+    description: "Mais uma lembrança boa que eu amo guardar."
+  },
+  {
+    src: "midia/video3.mp4",
+    title: "Nosso momento #3",
+    description: "Cada detalhe contigo vale a pena."
+  },
+  {
+    src: "midia/video4.mp4",
+    title: "Nosso momento #4",
+    description: "E que venham muitos outros vídeos juntos ❤️"
   }
 ];
 
@@ -161,7 +170,6 @@ function playAudio() {
     renderTracks();
   }).catch((erro) => {
     console.error("Erro ao tocar:", erro);
-    alert("Erro: " + erro.message);
   });
 }
 
