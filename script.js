@@ -47,22 +47,22 @@ const photos = Array.from({ length: 32 }, (_, i) => {
 const videos = [
   {
     src: "midia/video1.mp4",
-    title: "Nosso momento #1",
+    title: "Sempre nas minhas loucuras",
     description: "Impossível não sorrir vendo esse vídeo."
   },
   {
     src: "midia/video2.mp4",
-    title: "Nosso momento #2",
+    title: "Fazendo Trend",
     description: "Mais uma lembrança boa que eu amo guardar."
   },
   {
     src: "midia/video3.mp4",
-    title: "Nosso momento #3",
+    title: "Momentos curtinhos",
     description: "Cada detalhe contigo vale a pena."
   },
   {
     src: "midia/video4.mp4",
-    title: "Nosso momento #4",
+    title: "O primeiro!",
     description: "E que venham muitos outros vídeos juntos ❤️"
   }
 ];
