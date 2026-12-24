@@ -1,28 +1,55 @@
-// === EDITE AQUI SUAS MÚSICAS, FOTOS E VÍDEOS ===
+// === 1. SUAS 4 MÚSICAS ===
 const tracks = [
   {
-    title: "Onde Tudo Começou",
-    artist: "Capítulo 1 • Instagram",
-    duration: "2:45",
+    title: "O Nome dela é Gabrielly",
+    artist: "Capítulo 1 • Onde Tudo Começou",
+    duration: "2:50",
     cover: "midia/capa-album.jpg",
-    src: "midia/musica1.mp3",
-    story: "Foi no Instagram que tudo começou. Uma cantada, a sua risada e pronto: eu já sabia que você era diferente."
+    src: "midia/o-nome-dela-e-gabrielly.mp3",
+    story: "Foi no Instagram em 10 de janeiro de 2024 que tudo começou. Uma cantada, a sua risada e pronto."
   },
   {
-    title: "Nossa Música (Especial de Natal)",
-    artist: "Capítulo 2 • Feita pra você",
-    duration: "3:12",
-    cover: "midia/foto1.jpg",
-    src: "midia/musica2.mp3",
-    story: "Desde o dia 23 de janeiro de 2024, cada momento contigo vale mais que qualquer presente. Feliz Natal, meu amor!"
+    title: "Cacheada da Porra",
+    artist: "Capítulo 2 • Primeiro Encontro",
+    duration: "2:17",
+    cover: "midia/capa-album.jpg",
+    src: "midia/cacheada-da-porra.mp3",
+    story: "18 de janeiro de 2024: o dia em que eu vi de perto esse sorriso e esses cachos que me ganharam de vez."
+  },
+  {
+    title: "Não Tem Limite",
+    artist: "Capítulo 3 • 23/01/2024",
+    duration: "2:45",
+    cover: "midia/capa-album.jpg",
+    src: "midia/nao-tem-limite.mp3",
+    story: "Desde o dia 23 de janeiro de 2024, cada momento contigo vale mais que qualquer presente."
+  },
+  {
+    title: "É um Prazer Viver com Você",
+    artist: "Capítulo 4 • Especial de Natal",
+    duration: "3:09",
+    cover: "midia/capa-album.jpg",
+    src: "midia/e-um-prazer-viver-com-voce.mp3",
+    story: "Feliz Natal, minha cacheada! Esse site é só um pedacinho do quanto eu amo dividir a vida contigo."
   }
 ];
 
-const photos = [
-  { src: "midia/foto1.jpg", caption: "Um dos meus dias favoritos contigo" },
-  { src: "midia/foto2.jpg", caption: "O sorriso que me ganhou logo de cara" }
-];
+// === 2. GERA AS 32 FOTOS AUTOMATICAMENTE ===
+const legendas = {
+  1: "Um dos meus dias favoritos contigo",
+  2: "O sorriso que me ganhou logo de cara",
+  32: "E esse é só o começo da nossa história ❤️"
+};
 
+const photos = Array.from({ length: 32 }, (_, i) => {
+  const num = i + 1;
+  return {
+    src: `midia/foto${num}.jpg`,
+    caption: legendas[num] || `Momento #${num}`
+  };
+});
+
+// === 3. SEUS VÍDEOS ===
 const videos = [
   {
     src: "midia/video1.mp4",
@@ -186,12 +213,6 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
   });
 });
 
-// Inicializa
-renderTracks();
-renderPhotos();
-renderVideos();
-loadTrack(0);
-
 // === CONTADORES DE DIAS ===
 function formatElapsed(startDateStr) {
   const start = new Date(startDateStr);
@@ -205,21 +226,19 @@ function formatElapsed(startDateStr) {
 }
 
 function updateCounters() {
-  document.getElementById("countMsg").textContent = formatElapsed("2024-01-10T00:00:00");
-  document.getElementById("countDate").textContent = formatElapsed("2024-01-18T00:00:00");
-  document.getElementById("countLove").textContent = formatElapsed("2024-01-23T00:00:00");
+  const elMsg = document.getElementById("countMsg");
+  const elDate = document.getElementById("countDate");
+  const elLove = document.getElementById("countLove");
+
+  if (elMsg) elMsg.textContent = formatElapsed("2024-01-10T00:00:00");
+  if (elDate) elDate.textContent = formatElapsed("2024-01-18T00:00:00");
+  if (elLove) elLove.textContent = formatElapsed("2024-01-23T00:00:00");
 }
 
+// === INICIALIZA TUDO ===
+renderTracks();
+renderPhotos();
+renderVideos();
+loadTrack(0);
 updateCounters();
-setInterval(updateCounters, 60000); // atualiza a cada minuto
-
-
-
-
-
-
-
-
-
-
-
+setInterval(updateCounters, 60000);
