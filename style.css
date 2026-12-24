@@ -411,3 +411,51 @@ body {
   color: #fff;
   cursor: pointer;
 }
+
+/* Contadores */
+.counters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 0 20px 20px;
+}
+
+.counter-card {
+  background: var(--bg-card);
+  border: 1px solid #282828;
+  border-radius: 10px;
+  padding: 12px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.counter-card.highlight {
+  background: linear-gradient(145deg, #1a4731, #181818);
+  border-color: var(--spotify-green);
+}
+
+.counter-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-sub);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.counter-value {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.1;
+}
+
+.counter-card.highlight .counter-value {
+  color: var(--spotify-green);
+}
+
+.counter-date {
+  font-size: 10px;
+  color: var(--text-sub);
+}
