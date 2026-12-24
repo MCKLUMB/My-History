@@ -255,17 +255,57 @@ loadTrack(0);
 updateCounters();
 setInterval(updateCounters, 60000);
 
-// === TELA DE BLOQUEIO (ACEITA 23012024 OU 23/01/2024) ===
+// === TELA DE BLOQUEIO + TEMPORIZADOR DE NATAL (25/12/2026 00:00) ===
 const DATA_NUMEROS = "23012024";
+const LIBERAR_EM = new Date("2026-12-25T00:00:00-03:00");
+
 const lockScreen = document.getElementById("lockScreen");
 const lockCard = document.querySelector(".lock-card");
 const lockIcon = document.getElementById("lockIcon");
+const lockTitle = document.getElementById("lockTitle");
+const lockSubtitle = document.getElementById("lockSubtitle");
+const countdownBox = document.getElementById("countdownBox");
+const unlockForm = document.getElementById("unlockForm");
+
+const cdHours = document.getElementById("cdHours");
+const cdMinutes = document.getElementById("cdMinutes");
+const cdSeconds = document.getElementById("cdSeconds");
+
 const passDate = document.getElementById("passDate");
 const lockError = document.getElementById("lockError");
 const btnUnlock = document.getElementById("btnUnlock");
 
 if (lockScreen) {
   document.body.classList.add("locked");
+
+  let liberado = false;
+  function atualizarTemporizador() {
+    const agora = new Date();
+    const diff = LIBERAR_EM - agora;
+
+    if (diff <= 0) {
+      if (!liberado) {
+        liberado = true;
+        if (countdownBox) countdownBox.style.display = "none";
+        if (unlockForm) unlockForm.style.display = "block";
+        if (lockIcon) lockIcon.className = "fa-solid fa-lock";
+        if (lockTitle) lockTitle.textContent = "Feliz Natal! ❤️";
+        if (lockSubtitle) lockSubtitle.textContent = "Agora digite a nossa data especial para desbloquear sua surpresa:";
+      }
+      return;
+    }
+
+    const totalHoras = Math.floor(diff / (1000 * 60 * 60));
+    const minutos = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const segundos = Math.floor((diff % (1000 * 60)) / 1000);
+
+    if (cdHours) cdHours.textContent = String(totalHoras).padStart(2, "0");
+    if (cdMinutes) cdMinutes.textContent = String(minutos).padStart(2, "0");
+    if (cdSeconds) cdSeconds.textContent = String(segundos).padStart(2, "0");
+  }
+
+  atualizarTemporizador();
+  setInterval(atualizarTemporizador, 1000);
 
   function tentarDesbloquear() {
     const digitado = passDate.value.replace(/\D/g, "");
@@ -284,8 +324,11 @@ if (lockScreen) {
     }
   }
 
-  btnUnlock.addEventListener("click", tentarDesbloquear);
-  passDate.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") tentarDesbloquear();
-  });
+  if (btnUnlock) btnUnlock.addEventListener("click", tentarDesbloquear);
+  if (passDate) {
+    passDate.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") tentarDesbloquear();
+    });
+  }
 }
+
