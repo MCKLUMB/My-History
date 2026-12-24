@@ -191,3 +191,35 @@ renderTracks();
 renderPhotos();
 renderVideos();
 loadTrack(0);
+
+// === CONTADORES DE DIAS ===
+function formatElapsed(startDateStr) {
+  const start = new Date(startDateStr);
+  const now = new Date();
+  const diffMs = now - start;
+
+  if (diffMs < 0) return "Em breve";
+
+  const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+  return `${totalDays} dias`;
+}
+
+function updateCounters() {
+  document.getElementById("countMsg").textContent = formatElapsed("2024-01-10T00:00:00");
+  document.getElementById("countDate").textContent = formatElapsed("2024-01-18T00:00:00");
+  document.getElementById("countLove").textContent = formatElapsed("2024-01-23T00:00:00");
+}
+
+updateCounters();
+setInterval(updateCounters, 60000); // atualiza a cada minuto
+
+
+
+
+
+
+
+
+
+
+
