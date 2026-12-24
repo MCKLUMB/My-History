@@ -4,11 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Nossa História • Playlist de Natal</title>
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
 <body>
 
+  <!-- Tela de Bloqueio com a Data de Namoro -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-icon">
+        <i class="fa-solid fa-lock" id="lockIcon"></i>
+      </div>
+      <h2>Antes de entrar...</h2>
+      <p>Digite a nossa data especial para desbloquear sua surpresa ❤️</p>
+
+      <input
+        type="text"
+        id="passDate"
+        placeholder="DD/MM/AAAA"
+        maxlength="10"
+        inputmode="numeric"
+        autocomplete="off"
+      />
+      <span class="lock-error" id="lockError"></span>
+
+      <button class="btn-unlock" id="btnUnlock">Desbloquear</button>
+    </div>
+  </div>
+  
   <!-- Header com Gradiente Estilo Spotify -->
   <header class="hero">
     <div class="cover-wrapper">
@@ -17,7 +40,7 @@
     <p class="subtitle">PLAYLIST ESPECIAL DE NATAL</p>
     <h1 class="title">Nossa História</h1>
     <p class="description">
-      De um oi no Instagram em 2024 até hoje. Cada música, foto e vídeo que guardo com você, cacheada.
+      Quem diria que uma cantada sobre nossos filhos daria tão certo, reunindo nossas memórias, de todas as épocas juntos.
     </p>
     <div class="meta">
       <span class="badge-owner">Murilo</span> • Para Gabrielly • Desde 23/01/2024
@@ -113,6 +136,6 @@
   </div>
 
   <audio id="audioPlayer"></audio>
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
