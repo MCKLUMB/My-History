@@ -34,7 +34,6 @@ const tracks = [
   }
 ];
 
-
 // === 2. GERA AS 32 FOTOS AUTOMATICAMENTE ===
 const legendas = {
   1: "Um dos meus dias favoritos contigo",
@@ -145,7 +144,8 @@ function renderVideos() {
 function loadTrack(idx) {
   currentTrack = idx;
   const t = tracks[idx];
-  audio.src = t.src;
+  audio.src = encodeURI(t.src);
+  audio.load();
   playerTitle.textContent = t.title;
   playerArtist.textContent = t.artist;
   playerThumb.src = t.cover;
@@ -161,6 +161,7 @@ function playAudio() {
     renderTracks();
   }).catch((erro) => {
     console.error("Erro ao tocar:", erro);
+    alert("Erro: " + erro.message);
   });
 }
 
