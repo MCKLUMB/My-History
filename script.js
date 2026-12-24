@@ -14,7 +14,7 @@ const tracks = [
     duration: "2:17",
     cover: "midia/capa-album.jpg",
     src: "midia/cacheada-da-porra.mp3",
-    story: "18 de janeiro de 2024: o dia em que eu vi de perto esse sorriso e esse jeitinho que me ganharam de vez."
+    story: "18 de janeiro de 2024: o dia em que eu vi de perto esse sorriso e esses cachos que me ganharam de vez."
   },
   {
     title: "Não Tem Limite",
@@ -30,7 +30,7 @@ const tracks = [
     duration: "3:09",
     cover: "midia/capa-album.jpg",
     src: "midia/e-um-prazer-viver-com-voce.mp3",
-    story: "Feliz Natal, Amor! Esse site é só um pedacinho do quanto eu amo dividir a vida contigo."
+    story: "Feliz Natal, minha cacheada! Esse site é só um pedacinho do quanto eu amo dividir a vida contigo."
   }
 ];
 
@@ -47,22 +47,22 @@ const photos = Array.from({ length: 32 }, (_, i) => {
 const videos = [
   {
     src: "midia/video1.mp4",
-    title: "Sempre nas minhas loucuras",
+    title: "Nosso momento #1",
     description: "Impossível não sorrir vendo esse vídeo."
   },
   {
     src: "midia/video2.mp4",
-    title: "Fazendo Trend",
+    title: "Nosso momento #2",
     description: "Mais uma lembrança boa que eu amo guardar."
   },
   {
     src: "midia/video3.mp4",
-    title: "Momentos curtinhos",
+    title: "Nosso momento #3",
     description: "Cada detalhe contigo vale a pena."
   },
   {
     src: "midia/video4.mp4",
-    title: "O primeiro!",
+    title: "Nosso momento #4",
     description: "E que venham muitos outros vídeos juntos ❤️"
   }
 ];
@@ -253,9 +253,10 @@ renderPhotos();
 renderVideos();
 loadTrack(0);
 updateCounters();
+setInterval(updateCounters, 60000);
 
-// === TELA DE BLOQUEIO (DATA DE NAMORO) ===
-const DATA_CORRETA = "23/01/2024";
+// === TELA DE BLOQUEIO (ACEITA 23012024 OU 23/01/2024) ===
+const DATA_NUMEROS = "23012024";
 const lockScreen = document.getElementById("lockScreen");
 const lockCard = document.querySelector(".lock-card");
 const lockIcon = document.getElementById("lockIcon");
@@ -266,38 +267,25 @@ const btnUnlock = document.getElementById("btnUnlock");
 if (lockScreen) {
   document.body.classList.add("locked");
 
-  // Coloca as barras "/" automaticamente enquanto ela digita no celular
-  passDate.addEventListener("input", (e) => {
-    let v = e.target.value.replace(/\D/g, "").slice(0, 8);
-    if (v.length >= 5) {
-      v = `${v.slice(0, 2)}/${v.slice(2, 4)}/${v.slice(4)}`;
-    } else if (v.length >= 3) {
-      v = `${v.slice(0, 2)}/${v.slice(2)}`;
-    }
-    e.target.value = v;
-    lockError.textContent = "";
-  });
-
   function tentarDesbloquear() {
-    if (passDate.value === DATA_CORRETA) {
+    const digitado = passDate.value.replace(/\D/g, "");
+
+    if (digitado === DATA_NUMEROS) {
       lockIcon.className = "fa-solid fa-lock-open";
       lockError.textContent = "";
       document.body.classList.remove("locked");
       lockScreen.classList.add("unlocked");
-
-      // Já tenta dar play na primeira música ao desbloquear!
       playAudio();
     } else {
       lockError.textContent = "Ops! Não é essa data... tenta de novo ❤️";
       lockCard.classList.remove("shake");
-      void lockCard.offsetWidth; // reinicia a animação
+      void lockCard.offsetWidth;
       lockCard.classList.add("shake");
     }
   }
 
   btnUnlock.addEventListener("click", tentarDesbloquear);
-  passDate.addEventListener("keypress", (e) => {
+  passDate.addEventListener("keydown", (e) => {
     if (e.key === "Enter") tentarDesbloquear();
   });
 }
-setInterval(updateCounters, 60000);
