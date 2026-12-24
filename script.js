@@ -14,7 +14,7 @@ const tracks = [
     duration: "2:17",
     cover: "midia/capa-album.jpg",
     src: "midia/cacheada-da-porra.mp3",
-    story: "18 de janeiro de 2024: o dia em que eu vi de perto esse sorriso e esses cachos que me ganharam de vez."
+    story: "18 de janeiro de 2024: o dia em que eu vi de perto esse sorriso e esse jeitinho que me ganharam de vez."
   },
   {
     title: "Não Tem Limite",
@@ -30,7 +30,7 @@ const tracks = [
     duration: "3:09",
     cover: "midia/capa-album.jpg",
     src: "midia/e-um-prazer-viver-com-voce.mp3",
-    story: "Feliz Natal, minha cacheada! Esse site é só um pedacinho do quanto eu amo dividir a vida contigo."
+    story: "Feliz Natal, Amor! Esse site é só um pedacinho do quanto eu amo dividir a vida contigo."
   }
 ];
 
