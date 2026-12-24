@@ -153,12 +153,16 @@ function loadTrack(idx) {
 }
 
 function playAudio() {
+  audio.load(); // força recarregar o arquivo antes de tocar
   audio.play().then(() => {
     isPlaying = true;
     mainPlayIcon.className = "fa-solid fa-pause";
     miniPlayIcon.className = "fa-solid fa-pause";
     renderTracks();
-  }).catch(() => {});
+  }).catch((erro) => {
+    alert("Erro ao tocar: " + erro.message + "\nArquivo: " + audio.src);
+    console.error(erro);
+  });
 }
 
 function pauseAudio() {
