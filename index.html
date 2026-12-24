@@ -1,6 +1,89 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
+<style>
+  body.locked { overflow: hidden; }
+  .lock-screen {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at top, #1e4d34 0%, #121212 65%);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .lock-screen.unlocked {
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
+  .lock-card {
+    width: 100%;
+    max-width: 340px;
+    background: #181818;
+    border: 1px solid #282828;
+    border-radius: 18px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  }
+  .lock-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: rgba(29, 185, 84, 0.15);
+    color: #1db954;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+  }
+  .lock-card h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; color: #fff; }
+  .lock-card p { font-size: 14px; color: #b3b3b3; line-height: 1.4; margin-bottom: 20px; }
+  #passDate {
+    width: 100%;
+    background: #121212;
+    border: 2px solid #333;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    letter-spacing: 2px;
+    outline: none;
+  }
+  #passDate:focus { border-color: #1db954; }
+  .lock-error {
+    display: block;
+    min-height: 20px;
+    margin: 8px 0 12px;
+    font-size: 12px;
+    color: #ff5c5c;
+    font-weight: 600;
+  }
+  .btn-unlock {
+    width: 100%;
+    background: #1db954;
+    color: #000;
+    border: none;
+    border-radius: 30px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn-unlock:active { transform: scale(0.96); }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+  }
+  .lock-card.shake { animation: shake 0.35s ease; }
+</style>
+  <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Nossa História • Playlist de Natal</title>
