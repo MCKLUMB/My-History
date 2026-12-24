@@ -4,35 +4,37 @@ const tracks = [
     title: "O Nome dela é Gabrielly",
     artist: "Capítulo 1 • Onde Tudo Começou",
     duration: "2:50",
-    cover: "mídia/capa-album.jpg",
-    src: "mídia/o-nome-dela-e-gabrielly.mp3",
+    cover: "midia/capa-album.jpg",
+    src: "midia/o-nome-dela-e-gabrielly.mp3",
     story: "Foi no Instagram em 10 de janeiro de 2024 que tudo começou. Uma cantada, a sua risada e pronto."
   },
   {
     title: "Cacheada da Porra",
     artist: "Capítulo 2 • Primeiro Encontro",
     duration: "2:17",
-    cover: "mídia/capa-album.jpg",
-    src: "mídia/cacheada-da-porra.mp3",
+    cover: "midia/capa-album.jpg",
+    src: "midia/cacheada-da-porra.mp3",
     story: "18 de janeiro de 2024: o dia em que eu vi de perto esse sorriso e esses cachos que me ganharam de vez."
   },
   {
     title: "Não Tem Limite",
     artist: "Capítulo 3 • 23/01/2024",
     duration: "2:45",
-    cover: "mídia/capa-album.jpg",
-    src: "mídia/nao-tem-limite.mp3",
+    cover: "midia/capa-album.jpg",
+    src: "midia/nao-tem-limite.mp3",
     story: "Desde o dia 23 de janeiro de 2024, cada momento contigo vale mais que qualquer presente."
   },
   {
     title: "É um Prazer Viver com Você",
     artist: "Capítulo 4 • Especial de Natal",
     duration: "3:09",
-    cover: "mídia/capa-album.jpg",
-    src: "mídia/e-um-prazer-viver-com-voce.mp3",
+    cover: "midia/capa-album.jpg",
+    src: "midia/e-um-prazer-viver-com-voce.mp3",
     story: "Feliz Natal, minha cacheada! Esse site é só um pedacinho do quanto eu amo dividir a vida contigo."
   }
 ];
+
+
 // === 2. GERA AS 32 FOTOS AUTOMATICAMENTE ===
 const legendas = {
   1: "Um dos meus dias favoritos contigo",
