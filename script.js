@@ -253,4 +253,51 @@ renderPhotos();
 renderVideos();
 loadTrack(0);
 updateCounters();
+
+// === TELA DE BLOQUEIO (DATA DE NAMORO) ===
+const DATA_CORRETA = "23/01/2024";
+const lockScreen = document.getElementById("lockScreen");
+const lockCard = document.querySelector(".lock-card");
+const lockIcon = document.getElementById("lockIcon");
+const passDate = document.getElementById("passDate");
+const lockError = document.getElementById("lockError");
+const btnUnlock = document.getElementById("btnUnlock");
+
+if (lockScreen) {
+  document.body.classList.add("locked");
+
+  // Coloca as barras "/" automaticamente enquanto ela digita no celular
+  passDate.addEventListener("input", (e) => {
+    let v = e.target.value.replace(/\D/g, "").slice(0, 8);
+    if (v.length >= 5) {
+      v = `${v.slice(0, 2)}/${v.slice(2, 4)}/${v.slice(4)}`;
+    } else if (v.length >= 3) {
+      v = `${v.slice(0, 2)}/${v.slice(2)}`;
+    }
+    e.target.value = v;
+    lockError.textContent = "";
+  });
+
+  function tentarDesbloquear() {
+    if (passDate.value === DATA_CORRETA) {
+      lockIcon.className = "fa-solid fa-lock-open";
+      lockError.textContent = "";
+      document.body.classList.remove("locked");
+      lockScreen.classList.add("unlocked");
+
+      // Já tenta dar play na primeira música ao desbloquear!
+      playAudio();
+    } else {
+      lockError.textContent = "Ops! Não é essa data... tenta de novo ❤️";
+      lockCard.classList.remove("shake");
+      void lockCard.offsetWidth; // reinicia a animação
+      lockCard.classList.add("shake");
+    }
+  }
+
+  btnUnlock.addEventListener("click", tentarDesbloquear);
+  passDate.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") tentarDesbloquear();
+  });
+}
 setInterval(updateCounters, 60000);
