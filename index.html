@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nossa História • Playlist de Natal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Header com Gradiente Estilo Spotify -->
+  <header class="hero">
+    <div class="cover-wrapper">
+      <img src="midia/capa-album.jpg" alt="Nossa Capa" class="album-cover" onerror="this.src='https://via.placeholder.com/300/181818/1DB954?text=Nossa+Foto'" />
+    </div>
+    <p class="subtitle">PLAYLIST ESPECIAL DE NATAL</p>
+    <h1 class="title">Nossa História</h1>
+    <p class="description">
+      De um oi no Instagram em 2024 até hoje. Cada música, foto e vídeo que guardo com você, cacheada.
+    </p>
+    <div class="meta">
+      <span class="badge-owner">Murilo</span> • Para Gabrielly • Desde 23/01/2024
+    </div>
+
+    <div class="actions">
+      <button class="btn-like" id="btnLike" aria-label="Curtir">
+        <i class="fa-solid fa-heart"></i>
+      </button>
+      <button class="btn-play-main" id="btnPlayMain" aria-label="Tocar">
+        <i class="fa-solid fa-play" id="mainPlayIcon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Abas de Navegação -->
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="tracks">Músicas</button>
+    <button class="tab-btn" data-tab="photos">Fotos</button>
+    <button class="tab-btn" data-tab="videos">Vídeos</button>
+  </nav>
+
+  <!-- Conteúdo das Abas -->
+  <main class="content">
+    <!-- Aba Músicas / Capítulos -->
+    <section id="tracks" class="tab-content active">
+      <ul class="track-list" id="trackList"></ul>
+
+      <!-- Card da História / Letra da Faixa Atual -->
+      <div class="lyrics-card">
+        <span class="lyrics-label">Sobre esse momento</span>
+        <p id="storyText">Dê o play para ouvir nossa história.</p>
+      </div>
+    </section>
+
+    <!-- Aba Fotos -->
+    <section id="photos" class="tab-content">
+      <div class="photo-grid" id="photoGrid"></div>
+    </section>
+
+    <!-- Aba Vídeos -->
+    <section id="videos" class="tab-content">
+      <div class="video-list" id="videoList"></div>
+    </section>
+  </main>
+
+  <!-- Espaçador para o player fixo não cobrir o conteúdo -->
+  <div class="spacer"></div>
+
+  <!-- Mini Player Fixo no Rodapé -->
+  <footer class="mini-player" id="miniPlayer">
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="player-info">
+      <img src="midia/capa-album.jpg" alt="Capa" id="playerThumb" onerror="this.src='https://via.placeholder.com/50/181818/1DB954?text=♪'" />
+      <div class="track-details">
+        <div class="track-name" id="playerTitle">Escolha uma faixa</div>
+        <div class="track-artist" id="playerArtist">Murilo & Gabrielly</div>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button id="btnPrev" aria-label="Anterior"><i class="fa-solid fa-backward-step"></i></button>
+      <button id="btnPlayPause" aria-label="Play/Pause"><i class="fa-solid fa-play" id="miniPlayIcon"></i></button>
+      <button id="btnNext" aria-label="Próxima"><i class="fa-solid fa-forward-step"></i></button>
+    </div>
+  </footer>
+
+  <!-- Modal de Foto em Tela Cheia -->
+  <div class="modal" id="photoModal">
+    <span class="modal-close" id="modalClose">&times;</span>
+    <img id="modalImg" src="" alt="Foto ampliada" />
+    <p id="modalCaption"></p>
+  </div>
+
+  <audio id="audioPlayer"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
