@@ -14,7 +14,7 @@ const tracks = [
     duration: "2:17",
     cover: "midia/capa-album.jpg",
     src: "midia/cacheada-da-porra.mp3",
-    story: "18 de janeiro de 2024: o dia em que eu vi de perto esse sorriso e esses cachos que me ganharam de vez."
+    story: "18 de janeiro de 2024: o dia em que eu vi de perto esse sorriso e esse jeito que me ganharam de vez."
   },
   {
     title: "Não Tem Limite",
@@ -30,7 +30,7 @@ const tracks = [
     duration: "3:09",
     cover: "midia/capa-album.jpg",
     src: "midia/e-um-prazer-viver-com-voce.mp3",
-    story: "Feliz Natal, minha cacheada! Esse site é só um pedacinho do quanto eu amo dividir a vida contigo."
+    story: "Feliz Natal, amor! Esse site é só um pedacinho do quanto eu amo dividir a vida contigo."
   }
 ];
 
@@ -47,22 +47,22 @@ const photos = Array.from({ length: 32 }, (_, i) => {
 const videos = [
   {
     src: "midia/video1.mp4",
-    title: "Nosso momento #1",
-    description: "Impossível não sorrir vendo esse vídeo."
+    title: "Me acompanhando em todas maluquices",
+    description: "Amo essas lembranças vendo esse vídeo."
   },
   {
     src: "midia/video2.mp4",
-    title: "Nosso momento #2",
+    title: "É tão especial",
     description: "Mais uma lembrança boa que eu amo guardar."
   },
   {
     src: "midia/video3.mp4",
-    title: "Nosso momento #3",
+    title: "Sou mais feliz contigo",
     description: "Cada detalhe contigo vale a pena."
   },
   {
     src: "midia/video4.mp4",
-    title: "Nosso momento #4",
+    title: "Obrigado por tudo!",
     description: "E que venham muitos outros vídeos juntos ❤️"
   }
 ];
